@@ -1,0 +1,10 @@
+{
+  "name": "BLOKBUSTRDevTools",
+  "description": "A few patches and commands I use during mod development and playtesting.",
+  "version_number": "1.0.0",
+  "dependencies": [
+    "BepInEx-BepInExPack-5.4.2305",
+    "Zehs-REPOLib-4.2.0"
+  ],
+  "website_url": ""
+}
