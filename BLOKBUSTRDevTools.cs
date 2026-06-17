@@ -37,6 +37,7 @@ namespace BLOKBUSTRDevTools
         private static void RegisterCommands()
         {
             BatteryCommand.Register();
+            InvestigateCommand.Register();
         }
         
         internal void Patch()
@@ -45,19 +46,19 @@ namespace BLOKBUSTRDevTools
             Harmony.PatchAll();
         }
         
-        internal static void Debug(string message, Object? obj = null)
-        {
-            Logger.LogDebug((bool)obj ? $"{obj}: {message}" : message);
-        }
+        // internal static void Debug(string message, Object? obj = null)
+        // {
+        //     Logger.LogDebug((bool)obj ? $"{obj} ({obj!.GetInstanceID()}): {message}" : message);
+        // }
         
         internal static void Warn(string message, Object? obj = null)
         {
-            Logger.LogWarning((bool)obj ? $"{obj}: {message}" : message);
+            Logger.LogWarning((bool)obj ? $"{obj} ({obj!.GetInstanceID()}): {message}" : message);
         }
         
         // internal static void Error(string message, Object? obj = null)
         // {
-        //     Logger.LogError((bool)obj ? $"{obj}: {message}" : message);
+        //     Logger.LogError((bool)obj ? $"{obj} ({obj!.GetInstanceID()}): {message}" : message);
         // }
     }
 }
