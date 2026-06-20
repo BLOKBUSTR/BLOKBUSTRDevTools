@@ -1,6 +1,6 @@
 using HarmonyLib;
 
-#pragma warning disable CS8618 // ReSharper disable InconsistentNaming
+// ReSharper disable InconsistentNaming
 namespace BLOKBUSTRDevTools
 {
     [HarmonyPatch(typeof(CosmeticWorldObject))]
@@ -9,7 +9,8 @@ namespace BLOKBUSTRDevTools
         [HarmonyPostfix, HarmonyPatch(nameof(CosmeticWorldObject.Awake))]
         private static void AwakePostfix(CosmeticWorldObject __instance)
         {
-            BLOKBUSTRDevTools.Warn("COSMETIC BOX!!!!", __instance);
+            if (BLOKBUSTRDevTools.configLoudCosmeticBoxLogging.Value && SemiFunc.IsMasterClientOrSingleplayer())
+                BLOKBUSTRDevTools.Warn("COSMETIC BOX!!!!", __instance);
         }
     }
 }

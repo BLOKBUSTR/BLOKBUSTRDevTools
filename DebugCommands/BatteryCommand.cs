@@ -12,9 +12,8 @@ namespace BLOKBUSTRDevTools
                 "Toggle infinite battery life on items",
                 Execute,
                 null,
-                () => !SemiFunc.RunIsLobbyMenu() &&
-                      DebugCommandHandler.instance.IsInGame() &&
-                      SemiFunc.IsMasterClientOrSingleplayer()
+                () => BLOKBUSTRDevTools.configEnableBatteryCommand.Value && !SemiFunc.RunIsLobbyMenu() &&
+                      DebugCommandHandler.instance.IsInGame() && SemiFunc.IsMasterClientOrSingleplayer()
             ));
         }
         

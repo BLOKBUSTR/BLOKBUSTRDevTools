@@ -14,9 +14,8 @@ namespace BLOKBUSTRDevTools
                 "Emits an enemy investigate trigger",
                 Execute,
                 Suggest,
-                () => !SemiFunc.RunIsLobbyMenu() &&
-                      DebugCommandHandler.instance.IsInGame() &&
-                      SemiFunc.IsMasterClientOrSingleplayer()
+                () => BLOKBUSTRDevTools.configEnableInvestigateCommand.Value && !SemiFunc.RunIsLobbyMenu() &&
+                                                                        DebugCommandHandler.instance.IsInGame() && SemiFunc.IsMasterClientOrSingleplayer()
             ));
         }
         

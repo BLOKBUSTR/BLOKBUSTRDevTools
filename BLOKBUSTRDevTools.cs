@@ -1,9 +1,10 @@
 ﻿using BepInEx;
+using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
 using UnityEngine;
 
-#pragma warning disable CS868 // ReSharper disable InconsistentNaming
+#pragma warning disable CS8618 // ReSharper disable InconsistentNaming
 namespace BLOKBUSTRDevTools
 {
     [BepInPlugin("BLOKBUSTR.BLOKBUSTRDevTools", "BLOKBUSTRDevTools", "1.0.0")]
@@ -15,6 +16,17 @@ namespace BLOKBUSTRDevTools
         private ManualLogSource _logger => base.Logger;
         internal Harmony? Harmony { get; set; }
         
+        #region ConfigEntries
+        
+        // Commands
+        public static ConfigEntry<bool> configEnableBatteryCommand;
+        public static ConfigEntry<bool> configEnableInvestigateCommand;
+        
+        // Logging
+        public static ConfigEntry<bool> configLoudCosmeticBoxLogging;
+        
+        #endregion
+        
         private void Awake()
         {
             Instance = this;
@@ -22,17 +34,25 @@ namespace BLOKBUSTRDevTools
             gameObject.transform.parent = null;
             gameObject.hideFlags = HideFlags.HideAndDontSave;
             
-            // RegisterConfig();
+            RegisterConfig();
             RegisterCommands();
             Patch();
             
             Logger.LogInfo($"{Info.Metadata.GUID} v{Info.Metadata.Version} has loaded!");
         }
         
-        // private void RegisterConfig()
-        // {
-        //     
-        // }
+        private void RegisterConfig()
+        {
+            // Commands
+            configEnableBatteryCommand = Config.Bind("Commands", "EnableBatteryCommand", true,
+                "Whether to enable the \"battery\" command.");
+            configEnableInvestigateCommand = Config.Bind("Commands", "EnableInvestigateCommand", true,
+                "Whether to enable the \"investigate\" command.");
+            
+            // Logging
+            configLoudCosmeticBoxLogging = Config.Bind("Logging", "LoudCosmeticBoxLogging", true,
+                "Whether to print a very excited warning when a Cosmetic Box spawns. Cosmetic Boxes are not altered in any other way.");
+        }
         
         private static void RegisterCommands()
         {
