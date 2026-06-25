@@ -15,7 +15,7 @@ namespace BLOKBUSTRDevTools
                 Execute,
                 Suggest,
                 () => BLOKBUSTRDevTools.configEnableInvestigateCommand.Value && !SemiFunc.RunIsLobbyMenu() &&
-                                                                        DebugCommandHandler.instance.IsInGame() && SemiFunc.IsMasterClientOrSingleplayer()
+                    DebugCommandHandler.instance.IsInGame() && SemiFunc.IsMasterClientOrSingleplayer()
             ));
         }
         

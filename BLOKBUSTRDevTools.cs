@@ -21,8 +21,10 @@ namespace BLOKBUSTRDevTools
         // Commands
         public static ConfigEntry<bool> configEnableBatteryCommand;
         public static ConfigEntry<bool> configEnableInvestigateCommand;
+        public static ConfigEntry<bool> configRespawnEnemiesCommand;
         
         // Logging
+        public static ConfigEntry<bool> configEnableDebug;
         public static ConfigEntry<bool> configLoudCosmeticBoxLogging;
         
         #endregion
@@ -48,8 +50,13 @@ namespace BLOKBUSTRDevTools
                 "Whether to enable the \"battery\" command.");
             configEnableInvestigateCommand = Config.Bind("Commands", "EnableInvestigateCommand", true,
                 "Whether to enable the \"investigate\" command.");
+            configRespawnEnemiesCommand = Config.Bind("Commands", "EnableRespawnEnemiesCommand", true,
+                // ReSharper disable once StringLiteralTypo
+                "Whether to enable the \"respawnenemies\" command.");
             
             // Logging
+            configEnableDebug = Config.Bind("Logging", "EnableDebug", true,
+                "Whether to enable debug logging.");
             configLoudCosmeticBoxLogging = Config.Bind("Logging", "LoudCosmeticBoxLogging", true,
                 "Whether to print a very excited warning when a Cosmetic Box spawns. Cosmetic Boxes are not altered in any other way.");
         }
@@ -58,6 +65,7 @@ namespace BLOKBUSTRDevTools
         {
             BatteryCommand.Register();
             InvestigateCommand.Register();
+            RespawnEnemiesCommand.Register();
         }
         
         internal void Patch()
@@ -66,10 +74,11 @@ namespace BLOKBUSTRDevTools
             Harmony.PatchAll();
         }
         
-        // internal static void Debug(string message, Object? obj = null)
-        // {
-        //     Logger.LogDebug((bool)obj ? $"{obj} ({obj!.GetInstanceID()}): {message}" : message);
-        // }
+        internal static void Debug(string message, Object? obj = null)
+        {
+            if (configEnableDebug.Value)
+                Logger.LogDebug((bool)obj ? $"{obj} ({obj!.GetInstanceID()}): {message}" : message);
+        }
         
         internal static void Warn(string message, Object? obj = null)
         {
