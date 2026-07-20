@@ -1,93 +1,118 @@
-﻿using BepInEx;
+﻿using System;
+using System.Collections.Generic;
+using System.Reflection;
+using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
+using BLOKBUSTRDevTools.Commands;
 using HarmonyLib;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
-#pragma warning disable CS8618 // ReSharper disable InconsistentNaming
-namespace BLOKBUSTRDevTools
+#pragma warning disable CS8618 // ReSharper disable IdentifierTypo InconsistentNaming StringLiteralTypo
+namespace BLOKBUSTRDevTools;
+
+[BepInPlugin("BLOKBUSTR.BLOKBUSTRDevTools", "BLOKBUSTRDevTools", "1.0.0")]
+[BepInDependency(REPOLib.MyPluginInfo.PLUGIN_GUID)]
+public class BLOKBUSTRDevTools : BaseUnityPlugin
 {
-    [BepInPlugin("BLOKBUSTR.BLOKBUSTRDevTools", "BLOKBUSTRDevTools", "1.0.0")]
-    [BepInDependency(REPOLib.MyPluginInfo.PLUGIN_GUID)]
-    public class BLOKBUSTRDevTools : BaseUnityPlugin
+    internal static BLOKBUSTRDevTools Instance { get; private set; } = null!;
+    internal new static ManualLogSource Logger => Instance._logger;
+    private ManualLogSource _logger => base.Logger;
+    internal Harmony? Harmony { get; set; }
+    
+    #region ConfigEntries
+    
+    // Commands
+    [Flags] public enum Commands
     {
-        internal static BLOKBUSTRDevTools Instance { get; private set; } = null!;
-        internal new static ManualLogSource Logger => Instance._logger;
-        private ManualLogSource _logger => base.Logger;
-        internal Harmony? Harmony { get; set; }
+        // ReSharper disable once UnusedMember.Global
+        None = 0,
+        battery = 1,
+        investigate = 2,
+        kill = 4,
+        removevaluables = 8,
+        respawnenemies = 16,
+        All = battery | investigate | kill | removevaluables | respawnenemies
+    }
+    public static ConfigEntry<Commands> configEnabledCommands;
+    public static ConfigEntry<bool> configEnableDangerousCommands;
+    
+    // Logging
+    public static ConfigEntry<bool> configEnableDebug;
+    public static ConfigEntry<bool> configLoudCosmeticBoxLogging;
+    
+    #endregion
+    
+    private void Awake()
+    {
+        Instance = this;
         
-        #region ConfigEntries
+        gameObject.transform.parent = null;
+        gameObject.hideFlags = HideFlags.HideAndDontSave;
         
+        RegisterConfig();
+        RegisterCommands();
+        Patch();
+        
+        Logger.LogInfo($"{Info.Metadata.GUID} v{Info.Metadata.Version} has loaded!");
+    }
+    
+    private void RegisterConfig()
+    {
         // Commands
-        public static ConfigEntry<bool> configEnableBatteryCommand;
-        public static ConfigEntry<bool> configEnableInvestigateCommand;
-        public static ConfigEntry<bool> configRespawnEnemiesCommand;
+        configEnabledCommands = Config.Bind("Commands", "EnabledCommands", Commands.All,
+            "The custom debug commands to enable.");
+        configEnableDangerousCommands = Config.Bind("Commands", "EnableDangerousCommands", false,
+            "Whether to enable dangerous commands, such as \"resetmetaprogress\".");
         
         // Logging
-        public static ConfigEntry<bool> configEnableDebug;
-        public static ConfigEntry<bool> configLoudCosmeticBoxLogging;
+        configEnableDebug = Config.Bind("Logging", "EnableDebug", true,
+            "Whether to enable debug logging.");
+        configLoudCosmeticBoxLogging = Config.Bind("Logging", "LoudCosmeticBoxLogging", true,
+            "Whether to print a very excited warning when a Cosmetic Box spawns. Cosmetic Boxes are not altered in any other way.");
         
-        #endregion
-        
-        private void Awake()
+        // Thanks LC Modding
+        var orphanedConfigEntries = (Dictionary<ConfigDefinition, string>)Config.GetType().GetProperty(
+            "OrphanedEntries", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(Config, null);
+        if (orphanedConfigEntries != null)
         {
-            Instance = this;
-            
-            gameObject.transform.parent = null;
-            gameObject.hideFlags = HideFlags.HideAndDontSave;
-            
-            RegisterConfig();
-            RegisterCommands();
-            Patch();
-            
-            Logger.LogInfo($"{Info.Metadata.GUID} v{Info.Metadata.Version} has loaded!");
+            var s = "Found and removed orphaned ConfigEntries:";
+            foreach (var entry in orphanedConfigEntries) s += $"\n{entry.Key} > {entry.Value}";
+            Logger.LogInfo(s);
+            orphanedConfigEntries.Clear();
         }
-        
-        private void RegisterConfig()
-        {
-            // Commands
-            configEnableBatteryCommand = Config.Bind("Commands", "EnableBatteryCommand", true,
-                "Whether to enable the \"battery\" command.");
-            configEnableInvestigateCommand = Config.Bind("Commands", "EnableInvestigateCommand", true,
-                "Whether to enable the \"investigate\" command.");
-            configRespawnEnemiesCommand = Config.Bind("Commands", "EnableRespawnEnemiesCommand", true,
-                // ReSharper disable once StringLiteralTypo
-                "Whether to enable the \"respawnenemies\" command.");
-            
-            // Logging
-            configEnableDebug = Config.Bind("Logging", "EnableDebug", true,
-                "Whether to enable debug logging.");
-            configLoudCosmeticBoxLogging = Config.Bind("Logging", "LoudCosmeticBoxLogging", true,
-                "Whether to print a very excited warning when a Cosmetic Box spawns. Cosmetic Boxes are not altered in any other way.");
-        }
-        
-        private static void RegisterCommands()
-        {
-            BatteryCommand.Register();
-            InvestigateCommand.Register();
-            RespawnEnemiesCommand.Register();
-        }
-        
-        internal void Patch()
-        {
-            Harmony ??= new Harmony(Info.Metadata.GUID);
-            Harmony.PatchAll();
-        }
-        
-        internal static void Debug(string message, Object? obj = null)
-        {
-            if (configEnableDebug.Value)
-                Logger.LogDebug((bool)obj ? $"{obj} ({obj!.GetInstanceID()}): {message}" : message);
-        }
-        
-        internal static void Warn(string message, Object? obj = null)
-        {
-            Logger.LogWarning((bool)obj ? $"{obj} ({obj!.GetInstanceID()}): {message}" : message);
-        }
-        
-        // internal static void Error(string message, Object? obj = null)
-        // {
-        //     Logger.LogError((bool)obj ? $"{obj} ({obj!.GetInstanceID()}): {message}" : message);
-        // }
+        Config.Save();
     }
+    
+    private static void RegisterCommands()
+    {
+        BatteryCommand.Register();
+        InvestigateCommand.Register();
+        KillCommand.Register();
+        RemoveValuablesCommand.Register();
+        RespawnEnemiesCommand.Register();
+    }
+    
+    internal void Patch()
+    {
+        Harmony ??= new Harmony(Info.Metadata.GUID);
+        Harmony.PatchAll();
+    }
+    
+    internal static void Debug(string message, Object? obj = null)
+    {
+        if (configEnableDebug.Value)
+            Logger.LogDebug((bool)obj ? $"{obj} ({obj!.GetInstanceID()}): {message}" : message);
+    }
+    
+    internal static void Warn(string message, Object? obj = null)
+    {
+        Logger.LogWarning((bool)obj ? $"{obj} ({obj!.GetInstanceID()}): {message}" : message);
+    }
+    
+    // internal static void Error(string message, Object? obj = null)
+    // {
+    //     Logger.LogError((bool)obj ? $"{obj} ({obj!.GetInstanceID()}): {message}" : message);
+    // }
 }

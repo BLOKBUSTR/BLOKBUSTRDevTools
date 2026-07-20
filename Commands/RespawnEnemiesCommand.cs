@@ -1,46 +1,54 @@
+using Sirenix.Utilities;
 using UnityEngine;
 
-namespace BLOKBUSTRDevTools
+namespace BLOKBUSTRDevTools.Commands;
+
+// ReSharper disable StringLiteralTypo
+internal static class RespawnEnemiesCommand
 {
-    // ReSharper disable StringLiteralTypo
-    internal static class RespawnEnemiesCommand
+    internal static void Register()
     {
-        internal static void Register()
+        REPOLib.Modules.Commands.RegisterCommand(new DebugCommandHandler.ChatCommand(
+            "respawnenemies",
+            "Respawn all enemies",
+            Execute,
+            null,
+            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.respawnenemies)
+                  && !SemiFunc.RunIsLobbyMenu() && !SemiFunc.RunIsLobby()
+                  && DebugCommandHandler.instance.IsInGame() && SemiFunc.IsMasterClientOrSingleplayer()
+        ));
+    }
+    
+    private static void Execute(bool isDebugConsole, string[] args)
+    {
+        if (EnemyDirector.instance.enemiesSpawned.IsNullOrEmpty())
         {
-            REPOLib.Modules.Commands.RegisterCommand(new DebugCommandHandler.ChatCommand(
-                "respawnenemies",
-                "Respawn all enemies",
-                Execute,
-                null,
-                () => BLOKBUSTRDevTools.configRespawnEnemiesCommand.Value && !SemiFunc.RunIsLobbyMenu() &&
-                      DebugCommandHandler.instance.IsInGame() && SemiFunc.IsMasterClientOrSingleplayer()
-            ));
+            DebugCommandHandler.instance.CommandFailedEffect();
+            DebugConsoleUI.instance.SetResponseText("No Enemies Exist", Color.red);
+            return;
         }
         
-        private static void Execute(bool isDebugConsole, string[] args)
+        var num = 0;
+        foreach (EnemyParent e in EnemyDirector.instance.enemiesSpawned)
+            if ((bool)e && !e.Spawned)
+            {
+                BLOKBUSTRDevTools.Debug(e.ToString());
+                num++;
+                e.DespawnedTimer = 0f;
+            }
+        string state;
+        if (num > 0)
         {
-            var num = 0;
-            foreach (EnemyParent enemyParent in EnemyDirector.instance.enemiesSpawned)
-                if ((bool)enemyParent && !enemyParent.Spawned)
-                {
-                    num++;
-                    enemyParent.DespawnedTimer = 0f;
-                    BLOKBUSTRDevTools.Debug(enemyParent.ToString());
-                }
-            string state;
-            if (num > 0)
-            {
-                DebugCommandHandler.instance.CommandSuccessEffect();
-                state = $"<color=green>{num}</color>";
-            }
-            else
-            {
-                DebugCommandHandler.instance.CommandFailedEffect();
-                state = "<color=red>None</color>";
-            }
-            
-            Debug.Log("Command Used: /respawnenemies");
-            DebugConsoleUI.instance.SetResponseText("Enemies Respawned: " + state, Color.white);
+            DebugCommandHandler.instance.CommandSuccessEffect();
+            state = $"<color=green>{num}</color>";
         }
+        else
+        {
+            DebugCommandHandler.instance.CommandFailedEffect();
+            state = "<color=red>None</color>";
+        }
+        
+        BLOKBUSTRDevTools.Logger.LogMessage($"Command Used: /respawnenemies | Enemies Respawned: {num}");
+        DebugConsoleUI.instance.SetResponseText("Enemies Respawned: " + state, Color.white);
     }
 }

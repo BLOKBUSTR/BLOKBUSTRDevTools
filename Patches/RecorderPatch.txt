@@ -1,0 +1,29 @@
+using System;
+using HarmonyLib;
+using Photon.Voice.Unity;
+
+// ReSharper disable InconsistentNaming
+namespace BLOKBUSTRDevTools.Patches
+{
+    [HarmonyPatch(typeof(Recorder))]
+    internal static class RecorderPatch
+    {
+        [HarmonyFinalizer, HarmonyPatch(Recorder.RefreshStoppedRecording)]
+        private static Exception RefreshStoppedRecordingFinalizer(Exception __exception)
+        {
+            #pragma warning disable CS8603
+            return null;
+        }
+    }
+}
+
+/*
+- Suppresses this annoying error that clutters my log every five seconds when I leave my microphone disconnected from my
+  idiot Windows machine because it refuses to detect it in the first place:
+  ```
+  [Warning: Unity Log] [Warning] [Recorder] [Voice(Clone)] Refreshing recording for
+  [Error  : Unity Log] [Error] [Recorder] [Voice(Clone)] [PV] MicWrapper: No microphones found (Microphone.devices is empty)
+  [Error  : Unity Log] [Error] [Recorder] [Voice(Clone)] Unity microphone input source creation failure: No microphones found (Microphone.devices is empty)
+  [Error  : Unity Log] [Error] [Recorder] [Voice(Clone)] Local input source setup and voice stream creation failed. No recording or transmission will be happening. See previous error log messages for more details.
+  ```
+*/
