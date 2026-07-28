@@ -1,9 +1,9 @@
 using Sirenix.Utilities;
 using UnityEngine;
 
+// ReSharper disable StringLiteralTypo
 namespace BLOKBUSTRDevTools.Commands;
 
-// ReSharper disable StringLiteralTypo
 internal static class RespawnEnemiesCommand
 {
     internal static void Register()

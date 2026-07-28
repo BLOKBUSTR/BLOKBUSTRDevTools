@@ -10,7 +10,7 @@ internal static class RoundDirectorPatch
     private static void AwakePostfix()
     {
         // I need to manually make the value persist between levels
-        RoundDirector.instance.debugInfiniteBattery = BatteryCommand.isInfiniteBatteryEnabled;
+        RoundDirector.instance.debugInfiniteBattery = BatteryCommand.enabled;
         BLOKBUSTRDevTools.Debug($"Set RoundDirector.debugInfiniteBattery on Awake: {
             RoundDirector.instance.debugInfiniteBattery}");
     }

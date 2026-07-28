@@ -1,3 +1,5 @@
 # Changelog
 
-This file will be populated once this mod is uploaded to Thunderstore.
+## 1.0.0 - Initial release 🎉
+
+- Custom commands: ``, ``, ``, ``, ``, ``, and ``.

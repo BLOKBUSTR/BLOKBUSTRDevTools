@@ -7,17 +7,25 @@ An assortment of patches and custom debug commands I frequently use during mod d
 🖥 **Commands**:
 - `/battery` - Toggles infinite battery for Shop Items.
 - `/investigate <radius>` - Emits an enemy investigate trigger with the specified radius.
+- `/keycard` - Various commands for the Shop Keycard:
+  - `reset` - Resets the keycard by teleporting it to an initial ShopKeycardVolume,
+    and/or instantiates a new keycard if it has previously been destroyed.*
+  - `summon` - Teleports the keycard to the closest LevelPoint.
+  - `unlock` - Unlocks the keycard door.
+  - `lock` - Re-locks the keycard door.
+  - `destroy` - Destroys the keycard.
 - `/kill <enemy>` - Destroys the specified kind of enemy.
 - `/removevaluables` - Destroys all valuables in the current level.
 - `/respawnenemies` - Respawns all despawned enemies.
 - Config setting `EnableDangerousCommands` to disable dangerous commands. This includes `/resetmetaprogress` so far.
 
 📄 **Logging**:
-- Cosmetic Boxes - Prints a very excited "warning" when a Cosmetic Box spawns. Cosmetic Boxes are not altered in any other way.
+- Cosmetic Boxes - Prints a very excited "warning" when a Cosmetic Box spawns.
+  Cosmetic Boxes are not altered in any other way.
 
 ---
 
-These features are host-only and will *not* help you cheat in public lobbies, so don't try.
+These tools are host-only and will *not* help you cheat in public lobbies, so don't try.
 
 ## 🔧 Configuration
 
@@ -34,6 +42,9 @@ Config options can be updated in-game with [RepoConfig](https://thunderstore.io/
 | &#124; | Enable Debug | true | Whether to enable debug logging. |
 | ↳ | Loud Cosmetic Box Logging | true | Whether to print a very excited warning when a Cosmetic Box spawns. Cosmetic Boxes are not altered in any other way. |
 
+*Note: It is best to configure `EnabledCommands` outside of R.E.P.O., such as within your mod manager or directly
+editing the config file, since REPOConfig currently doesn't properly support enum flags yet.*
+
 </details>
 
 ## ⚠️ Compatibility
@@ -44,5 +55,17 @@ No known incompatibilities.
 
 - `CosmeticWorldObject.Awake`
 - `DebugCommandHandler.Start` (Transpiler)
+- `LevelGenerator.Awake`
+- `RoundDirector.Awake`
+- `ShopKeycard.Start`
+- `ShopKeycard.RelocateToRandomVolume` (Prefix skip)
+- `ShopKeycard.DestroyAllVolumes` (Prefix skip)
+- `ShopKeycardDoor.StateUnlocked` (Transpiler)
 
 </details>
+
+## ❤️ Acknowledgements
+- e
+
+Thank you for using this mod!\
+Please report any issues to the [GitHub](https://github.com/BLOKBUSTR/BLOKBUSTRDevTools) repository.

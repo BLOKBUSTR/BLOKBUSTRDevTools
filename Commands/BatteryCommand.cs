@@ -4,7 +4,7 @@ namespace BLOKBUSTRDevTools.Commands;
 
 internal static class BatteryCommand
 {
-    internal static bool isInfiniteBatteryEnabled;
+    internal static bool enabled;
     
     internal static void Register()
     {
@@ -22,12 +22,12 @@ internal static class BatteryCommand
     
     private static void Execute(bool isDebugConsole, string[] args)
     {
-        isInfiniteBatteryEnabled ^= true;
-        RoundDirector.instance.debugInfiniteBattery = isInfiniteBatteryEnabled;
+        enabled ^= true;
+        RoundDirector.instance.debugInfiniteBattery = enabled;
         DebugCommandHandler.instance.CommandSuccessEffect();
         
-        BLOKBUSTRDevTools.Logger.LogMessage($"Command Used: /battery {RoundDirector.instance.debugInfiniteBattery}");
-        var state = RoundDirector.instance.debugInfiniteBattery
+        BLOKBUSTRDevTools.Logger.LogMessage($"Command Used: /battery {enabled}");
+        var state = enabled
             ? "<color=green>Enabled</color>"
             : "<color=red>Disabled</color>";
         DebugConsoleUI.instance.SetResponseText("Infinite Battery: " + state, Color.white);

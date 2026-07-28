@@ -35,7 +35,6 @@ internal static class InvestigateCommand
         DebugConsoleUI.instance.SetResponseText($"Set Investigate: <color=green>{radius}</color>", Color.white);
     }
     
-    // I don't know what I'm doing
     private static List<string> Suggest(bool isDebugConsole, string partial, string[] args)
     {
         return args.Length > 1

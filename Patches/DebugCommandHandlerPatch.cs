@@ -30,19 +30,4 @@ internal static class DebugCommandHandlerPatch
     private static bool EnableResetMetaProgress() =>
         (bool)MetaManager.instance && MetaManager.instance.saveReady &&
         BLOKBUSTRDevTools.configEnableDangerousCommands.Value;
-    
-    // private static void ILLens(string state, CodeMatcher codeMatcher)
-    // {
-    //     if (codeMatcher.IsValid) BLOKBUSTRDevTools.Logger.LogMessage($"Instruction lens {state}: {IL()}");
-    //     else BLOKBUSTRDevTools.Logger.LogError("CodeMatcher index not valid");
-    //     
-    //     return;
-    //     
-    //     string IL()
-    //     {
-    //         var s = string.Empty;
-    //         for (var i = -3; i < 4; i++) s += "\n" + (i == 0 ? "> " : "  ") + codeMatcher.InstructionAt(i);
-    //         return s;
-    //     }
-    // }
 }
