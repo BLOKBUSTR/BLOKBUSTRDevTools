@@ -66,8 +66,7 @@ internal static class KillCommand
         var list = (from enemy in EnemyDirector.instance.enemiesSpawned
             where enemy
             select Regex.Replace(enemy.name, @"^Enemy (- )?(.*?)\(Clone\)$", "$2").ToLower()).Distinct().ToList();
-        return args.Length > 1
-            ? []
-            : list.Where(a => args.Length == 0 || a.StartsWith(args[0])).ToList();
+        var match = args.Length > 1 ? string.Join(' ', args) : args[0];
+        return list.Where(a => args.Length == 0 || a.StartsWith(match)).ToList();
     }
 }

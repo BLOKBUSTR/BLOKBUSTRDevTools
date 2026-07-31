@@ -5,19 +5,21 @@ An assortment of patches and custom debug commands I frequently use during mod d
 ---
 
 🖥 **Commands**:
-- `/battery` - Toggles infinite battery for Shop Items.
+- `additem` - Spawns an Item that persists between levels, as if you had purchased it.
+- `/battery` - Toggles infinite battery for Items.
 - `/investigate <radius>` - Emits an enemy investigate trigger with the specified radius.
 - `/keycard` - Various commands for the Shop Keycard:
-  - `reset` - Resets the keycard by teleporting it to an initial ShopKeycardVolume,
-    and/or instantiates a new keycard if it has previously been destroyed.*
   - `summon` - Teleports the keycard to the closest LevelPoint.
+  - `reset` - Resets the keycard by teleporting it to an initial ShopKeycardVolume,
+    and/or instantiates a new keycard if it has previously been destroyed.
   - `unlock` - Unlocks the keycard door.
   - `lock` - Re-locks the keycard door.
   - `destroy` - Destroys the keycard.
 - `/kill <enemy>` - Destroys the specified kind of enemy.
 - `/removevaluables` - Destroys all valuables in the current level.
 - `/respawnenemies` - Respawns all despawned enemies.
-- Config setting `EnableDangerousCommands` to disable dangerous commands. This includes `/resetmetaprogress` so far.
+- Config setting `EnableDangerousCommands`, which disables dangerous commands by default.
+  This currently includes `/resetmetaprogress`.
 
 📄 **Logging**:
 - Cosmetic Boxes - Prints a very excited "warning" when a Cosmetic Box spawns.

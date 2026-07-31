@@ -28,14 +28,15 @@ public class BLOKBUSTRDevTools : BaseUnityPlugin
     {
         // ReSharper disable once UnusedMember.Global
         None = 0,
-        battery = 1,
-        enemyspawning = 2,
-        investigate = 4,
-        keycard = 8,
-        kill = 16,
-        removevaluables = 32,
-        respawnenemies = 64,
-        All = battery | enemyspawning | investigate | keycard | kill | removevaluables | respawnenemies
+        additem = 1,
+        battery = 2,
+        enemyspawning = 4,
+        investigate = 8,
+        keycard = 16,
+        kill = 32,
+        removevaluables = 64,
+        respawnenemies = 128,
+        All = additem | battery | enemyspawning | investigate | keycard | kill | removevaluables | respawnenemies
     }
     public static ConfigEntry<Commands> configEnabledCommands;
     public static ConfigEntry<bool> configEnableDangerousCommands;
@@ -91,6 +92,7 @@ public class BLOKBUSTRDevTools : BaseUnityPlugin
     
     private static void RegisterCommands()
     {
+        AddItemCommand.Register();
         BatteryCommand.Register();
         EnemySpawningCommand.Register();
         InvestigateCommand.Register();
@@ -122,7 +124,7 @@ public class BLOKBUSTRDevTools : BaseUnityPlugin
     //     Logger.LogError((bool)obj ? $"{obj} ({obj!.GetInstanceID()}): {message}" : message);
     // }
     
-    internal static void ILLens(CodeMatcher codeMatcher, int range = 3)
+    public static void ILLens(CodeMatcher codeMatcher, int range = 3)
     {
         if (codeMatcher.IsValid) Logger.LogMessage($"Instruction lens:{IL(range)}");
         else Logger.LogError("CodeMatcher index not valid");
