@@ -16,7 +16,7 @@ internal static class KillCommand
             "Kills all enemies of a specific kind",
             Execute,
             Suggest,
-            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.kill)
+            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.Kill)
                   && !SemiFunc.RunIsLobbyMenu() && !SemiFunc.RunIsLobby() && DebugCommandHandler.instance.IsInGame()
                   && SemiFunc.IsMasterClientOrSingleplayer()
         ));

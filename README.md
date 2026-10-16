@@ -5,19 +5,26 @@ An assortment of patches and custom debug commands I frequently use during mod d
 ---
 
 🖥 **Commands**:
-- `additem` - Spawns an Item that persists between levels, as if you had purchased it.
-- `/battery` - Toggles infinite battery for Items.
-- `/investigate <radius>` - Emits an enemy investigate trigger with the specified radius.
-- `/keycard` - Various commands for the Shop Keycard:
-  - `summon` - Teleports the keycard to the closest LevelPoint.
-  - `reset` - Resets the keycard by teleporting it to an initial ShopKeycardVolume,
+- `/additem`: Spawns an Item that persists between levels, as if you had purchased it.
+- `/battery`: Toggles infinite battery for Items.
+- `/enemyspawning`: Toggles enemy spawning. This differs from `/noenemies`, in that it persists between levels.
+- `/investigate <radius>`: Emits an enemy investigate trigger at your location with the specified radius.
+- `/keycard`: Various commands for the Shop Keycard:
+  - `summon`: Teleports the keycard to the closest LevelPoint.
+  - `reset`: Resets the keycard by teleporting it to an initial ShopKeycardVolume,
     and/or instantiates a new keycard if it has previously been destroyed.
-  - `unlock` - Unlocks the keycard door.
-  - `lock` - Re-locks the keycard door.
-  - `destroy` - Destroys the keycard.
-- `/kill <enemy>` - Destroys the specified kind of enemy.
-- `/removevaluables` - Destroys all valuables in the current level.
-- `/respawnenemies` - Respawns all despawned enemies.
+  - `unlock`: Unlocks the keycard door.
+  - `lock`: Re-locks the keycard door.
+  - `destroy`: Destroys the keycard.
+- `/kill <enemy>`: Destroys the specified kind of enemy.
+- `/removevaluables`: Destroys all valuables in the current level.
+- `/respawnenemies`: Respawns all despawned enemies.
+- `/teleport <player> <location>`: Teleports a player to a specified location:
+  - `nearest`: The nearest LevelPoint.
+  - `truck`: The Truck.
+  - `extraction <num>`: Just in front of any available Extraction Point in a level, except in the Shop.
+
+
 - Config setting `EnableDangerousCommands`, which disables dangerous commands by default.
   This currently includes `/resetmetaprogress`.
 

@@ -14,9 +14,8 @@ internal static class EnemySpawningCommand
             "Toggles enemy spawning",
             Execute,
             null,
-            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.enemyspawning)
-                  && !SemiFunc.RunIsLobbyMenu() && !SemiFunc.RunIsLobby()
-                  && DebugCommandHandler.instance.IsInGame() && SemiFunc.IsMasterClientOrSingleplayer()
+            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.EnemySpawning)
+                  && (bool)LevelGenerator.Instance
         ));
     }
     

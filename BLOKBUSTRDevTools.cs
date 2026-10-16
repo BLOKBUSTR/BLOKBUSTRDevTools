@@ -28,15 +28,17 @@ public class BLOKBUSTRDevTools : BaseUnityPlugin
     {
         // ReSharper disable once UnusedMember.Global
         None = 0,
-        additem = 1,
-        battery = 2,
-        enemyspawning = 4,
-        investigate = 8,
-        keycard = 16,
-        kill = 32,
-        removevaluables = 64,
-        respawnenemies = 128,
-        All = additem | battery | enemyspawning | investigate | keycard | kill | removevaluables | respawnenemies
+        AddItem = 1,
+        Battery = 2,
+        EnemySpawning = 4,
+        Investigate = 8,
+        Keycard = 16,
+        Kill = 32,
+        RemoveValuables = 64,
+        RespawnEnemies = 128,
+        Teleport = 256,
+        All = AddItem | Battery | EnemySpawning | Investigate | Keycard
+              | Kill | RemoveValuables | RespawnEnemies | Teleport
     }
     public static ConfigEntry<Commands> configEnabledCommands;
     public static ConfigEntry<bool> configEnableDangerousCommands;
@@ -59,8 +61,6 @@ public class BLOKBUSTRDevTools : BaseUnityPlugin
         Patch();
         
         Logger.LogInfo($"{Info.Metadata.GUID} v{Info.Metadata.Version} has loaded!");
-        
-        Logger.LogMessage($"What is Quaternion.identity?\n{Quaternion.identity}");
     }
     
     private void RegisterConfig()
@@ -100,6 +100,7 @@ public class BLOKBUSTRDevTools : BaseUnityPlugin
         KillCommand.Register();
         RemoveValuablesCommand.Register();
         RespawnEnemiesCommand.Register();
+        TeleportCommand.Register();
     }
     
     internal void Patch()
