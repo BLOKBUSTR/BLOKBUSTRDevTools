@@ -46,15 +46,15 @@ internal static class RemoveValuablesCommand
         if (num > 0)
         {
             DebugCommandHandler.instance.CommandSuccessEffect();
-            state = $"<color=green>{num}</color>";
+            state = $"green>{num}";
         }
         else
         {
             DebugCommandHandler.instance.CommandFailedEffect();
-            state = "<color=red>None</color>";
+            state = "red>None";
         }
         
         BLOKBUSTRDevTools.Logger.LogMessage($"Command Used: /removevaluables | Valuables Destroyed: {num}");
-        DebugConsoleUI.instance.SetResponseText("Valuables Destroyed: " + state, Color.white);
+        DebugConsoleUI.instance.SetResponseText($"Valuables Destroyed: <color={state}</color>", Color.white);
     }
 }

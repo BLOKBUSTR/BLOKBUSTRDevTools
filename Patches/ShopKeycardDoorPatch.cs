@@ -9,21 +9,23 @@ namespace BLOKBUSTRDevTools.Patches;
 internal static class ShopKeycardDoorPatch
 {
     [HarmonyTranspiler, HarmonyPatch(nameof(ShopKeycardDoor.StateUnlocked))]
-    private static IEnumerable<CodeInstruction> StateUnlockedTranspiler(IEnumerable<CodeInstruction> codeInstructions)
+    private static IEnumerable<CodeInstruction> StateUnlockedTranspiler(IEnumerable<CodeInstruction> instructions)
     {
-        var codeMatcher = new CodeMatcher(codeInstructions);
+        var matcher = new CodeMatcher(instructions);
         
-        codeMatcher.MatchForward(false,
+        matcher.MatchForward(false,
             new CodeMatch(OpCodes.Ldarg_0),
             new CodeMatch(OpCodes.Ldfld,
                 AccessTools.Field(typeof(ShopKeycardDoor), nameof(ShopKeycardDoor.levelColliderObject))),
             new CodeMatch(OpCodes.Call)
         );
-        codeMatcher.RemoveInstructions(3);
-        codeMatcher.Insert(new CodeInstruction(
+        matcher.RemoveInstructions(3);
+        matcher.Insert(new CodeInstruction(
             OpCodes.Call, AccessTools.Method(typeof(ShopKeycardDoorPatch), nameof(DisableCollider))));
         
-        return codeMatcher.InstructionEnumeration();
+        // Utils.ILLens(matcher);
+        
+        return matcher.InstructionEnumeration();
     }
     
     private static void DisableCollider() =>

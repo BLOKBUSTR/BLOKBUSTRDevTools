@@ -32,7 +32,7 @@ internal static class RespawnEnemiesCommand
         foreach (EnemyParent e in EnemyDirector.instance.enemiesSpawned)
             if ((bool)e && !e.Spawned)
             {
-                BLOKBUSTRDevTools.Debug(e.ToString());
+                // BLOKBUSTRDevTools.Debug(e.ToString());
                 num++;
                 e.DespawnedTimer = 0f;
             }
@@ -40,15 +40,15 @@ internal static class RespawnEnemiesCommand
         if (num > 0)
         {
             DebugCommandHandler.instance.CommandSuccessEffect();
-            state = $"<color=green>{num}</color>";
+            state = $"=green>{num}";
         }
         else
         {
             DebugCommandHandler.instance.CommandFailedEffect();
-            state = "<color=red>None</color>";
+            state = "red>None";
         }
         
         BLOKBUSTRDevTools.Logger.LogMessage($"Command Used: /respawnenemies | Enemies Respawned: {num}");
-        DebugConsoleUI.instance.SetResponseText("Enemies Respawned: " + state, Color.white);
+        DebugConsoleUI.instance.SetResponseText($"Enemies Respawned: <color{state}</color>", Color.white);
     }
 }

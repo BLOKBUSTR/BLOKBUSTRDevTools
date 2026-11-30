@@ -1,6 +1,6 @@
 {
   "name": "BLOKBUSTRDevTools",
-  "description": "An assortment of patches and custom debug commands I frequently use during mod development and playtesting.",
+  "description": "Extra commands for the debug console, and other tools for mod developers.",
   "version_number": "1.0.0",
   "dependencies": [
     "BepInEx-BepInExPack-5.4.2305",

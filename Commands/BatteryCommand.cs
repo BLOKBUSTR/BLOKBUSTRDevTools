@@ -28,8 +28,8 @@ internal static class BatteryCommand
         
         BLOKBUSTRDevTools.Logger.LogMessage($"Command Used: /battery {enabled}");
         var state = enabled
-            ? "<color=green>Enabled</color>"
-            : "<color=red>Disabled</color>";
-        DebugConsoleUI.instance.SetResponseText("Infinite Battery: " + state, Color.white);
+            ? "green>Enabled"
+            : "red>Disabled";
+        DebugConsoleUI.instance.SetResponseText("Infinite Battery: <color=" + state, Color.white);
     }
 }

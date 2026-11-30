@@ -33,7 +33,7 @@ internal static class AddItemCommand
         
         var match = args.Length > 1 ? string.Join(' ', args) : args[0];
         
-        Item item = StatsManager.instance.itemDictionary.Values.FirstOrDefault((Item i) =>
+        Item item = StatsManager.instance.itemDictionary.Values.FirstOrDefault(i =>
             (bool)i && Regex.Replace(i.name, "^Item ", string.Empty).ToLower() == match)!;
         if ((bool)item)
         {
@@ -93,6 +93,6 @@ internal static class AddItemCommand
             where item
             select Regex.Replace(item.name, "^Item ", string.Empty).ToLower()).Distinct().ToList();
         var match = args.Length > 1 ? string.Join(' ', args) : args[0];
-        return list.Where(a => args.Length == 0 || a.StartsWith(match)).ToList();
+        return [.. list.Where(a => args.Length == 0 || a.StartsWith(match))];
     }
 }

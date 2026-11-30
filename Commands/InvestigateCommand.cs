@@ -39,6 +39,6 @@ internal static class InvestigateCommand
     {
         return args.Length > 1
             ? []
-            : new List<string> {"1", "5", "10"}.Where(a => args.Length == 0 || a.StartsWith(args[0])).ToList();
+            : [.. new List<string> { "1", "5", "10" }.Where(a => args.Length == 0 || a.StartsWith(args[0]))];
     }
 }

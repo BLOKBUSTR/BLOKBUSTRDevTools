@@ -13,7 +13,7 @@ internal static class KillCommand
     {
         REPOLib.Modules.Commands.RegisterCommand(new DebugCommandHandler.ChatCommand(
             "kill",
-            "Kills all enemies of a specific kind",
+            "Destroys all enemies of a specific kind",
             Execute,
             Suggest,
             () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.kill)
@@ -67,6 +67,6 @@ internal static class KillCommand
             where enemy
             select Regex.Replace(enemy.name, @"^Enemy (- )?(.*?)\(Clone\)$", "$2").ToLower()).Distinct().ToList();
         var match = args.Length > 1 ? string.Join(' ', args) : args[0];
-        return list.Where(a => args.Length == 0 || a.StartsWith(match)).ToList();
+        return [.. list.Where(a => args.Length == 0 || a.StartsWith(match))];
     }
 }

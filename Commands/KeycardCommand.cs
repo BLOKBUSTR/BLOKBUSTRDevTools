@@ -168,8 +168,10 @@ internal static class KeycardCommand
     private static List<string> Suggest(bool isDebugConsole, string partial, string[] args)
     {
         return args.Length > 1
-            ? []
-            : new List<string> {"summon", "reset", "unlock", "lock", "destroy"}
-                .Where(a => args.Length == 0 || a.StartsWith(args[0])).ToList();
+            ? [] :
+            [
+                .. new List<string> { "summon", "reset", "unlock", "lock", "destroy" }
+                    .Where(a => args.Length == 0 || a.StartsWith(args[0]))
+            ];
     }
 }

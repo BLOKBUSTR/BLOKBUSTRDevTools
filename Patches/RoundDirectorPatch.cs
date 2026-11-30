@@ -11,7 +11,8 @@ internal static class RoundDirectorPatch
     {
         // I need to manually make the value persist between levels
         RoundDirector.instance.debugInfiniteBattery = BatteryCommand.enabled;
-        BLOKBUSTRDevTools.Debug($"Set RoundDirector.debugInfiniteBattery on Awake: {
-            RoundDirector.instance.debugInfiniteBattery}");
+        // BLOKBUSTRDevTools.Debug($"Set RoundDirector.debugInfiniteBattery on Awake: {
+        //     RoundDirector.instance.debugInfiniteBattery}");
+        NavMeshVisualizer.instance.RecalculateVisual(false);
     }
 }

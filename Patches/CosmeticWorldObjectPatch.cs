@@ -9,8 +9,7 @@ internal class CosmeticWorldObjectPatch
     [HarmonyPostfix, HarmonyPatch(nameof(CosmeticWorldObject.Awake))]
     private static void AwakePostfix(CosmeticWorldObject __instance)
     {
-        if (SemiFunc.IsNotMasterClient()) return;
-        if (BLOKBUSTRDevTools.configLoudCosmeticBoxLogging.Value && SemiFunc.IsMasterClientOrSingleplayer())
-            BLOKBUSTRDevTools.Warn("COSMETIC BOX!!!!", __instance);
+        if (SemiFunc.IsMasterClientOrSingleplayer() && BLOKBUSTRDevTools.configLoudCosmeticBoxLogging.Value)
+            BLOKBUSTRDevTools.Logger.LogWarning($"COSMETIC BOX!!!! Rarity: {__instance.rarity}");
     }
 }
