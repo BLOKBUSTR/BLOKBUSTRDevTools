@@ -14,7 +14,7 @@ internal static class BatteryCommand
             "Toggle infinite battery life on items",
             Execute,
             null,
-            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.battery)
+            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.Battery)
                   && !SemiFunc.RunIsLobbyMenu() && DebugCommandHandler.instance.IsInGame()
                   && SemiFunc.IsMasterClientOrSingleplayer()
         ));

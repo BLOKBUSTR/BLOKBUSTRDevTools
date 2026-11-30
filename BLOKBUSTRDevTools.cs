@@ -88,6 +88,8 @@ public class BLOKBUSTRDevTools : BaseUnityPlugin
         new Harmony(Info.Metadata.GUID).PatchAll();
         
         Logger.LogInfo($"{Info.Metadata.GUID} v{Info.Metadata.Version} has loaded!");
+        
+        Logger.LogMessage($"What is Quaternion.identity?\n{Quaternion.identity}");
     }
     
     private void RegisterConfig()

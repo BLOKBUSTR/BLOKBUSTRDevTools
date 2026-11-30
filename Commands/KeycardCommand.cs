@@ -17,7 +17,7 @@ internal static class KeycardCommand
             "Various commands for the shop keycard",
             Execute,
             Suggest,
-            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.keycard)
+            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.Keycard)
                   && DebugCommandHandler.instance.IsInGame() && SemiFunc.IsMasterClientOrSingleplayer()
                   && (bool)ShopKeycardDoor.instance
         ));
@@ -45,8 +45,8 @@ internal static class KeycardCommand
                 {
                     ShopKeycard.instance.physGrabObject.Teleport(
                         levelPoint.transform.position + Vector3.up * .25f, levelPoint.transform.rotation);
-                    flag = true;
                     DebugConsoleUI.instance.SetResponseText("Summoned Keycard", Color.green);
+                    flag = true;
                 }
                 else DebugConsoleUI.instance.SetResponseText("No Keycard exists", Color.red);
                 break;
@@ -55,8 +55,8 @@ internal static class KeycardCommand
                 if ((bool)ShopKeycard.instance)
                 {
                     ShopKeycard.instance.RelocateToRandomVolume();
-                    flag = true;
                     DebugConsoleUI.instance.SetResponseText("Reset Keycard", Color.green);
+                    flag = true;
                     break;
                 }
                 var vol = LevelGenerator.Instance.LevelParent.GetComponentInChildren<ShopKeycardVolume>();
@@ -94,8 +94,8 @@ internal static class KeycardCommand
                     DebugConsoleUI.instance.SetResponseText("Failed to reset Keycard", Color.red);
                     break;
                 }
-                flag = true;
                 DebugConsoleUI.instance.SetResponseText("Spawned new Keycard", Color.green);
+                flag = true;
                 break;
             
             case "unlock":
@@ -105,8 +105,8 @@ internal static class KeycardCommand
                     break;
                 }
                 ShopKeycardDoor.instance.StateSet(ShopKeycardDoor.State.Unlocking);
-                flag = true;
                 DebugConsoleUI.instance.SetResponseText("Unlocked Keycard Door", Color.green);
+                flag = true;
                 break;
             
             case "lock":
@@ -141,16 +141,16 @@ internal static class KeycardCommand
                         $"Failed to set shopKeycardPanelMeshRenderer LOCKED material with exception:\n{e}");
                 }
                 ShopKeycardDoor.instance.StateSet(ShopKeycardDoor.State.Locked);
-                flag = true;
                 DebugConsoleUI.instance.SetResponseText("Locked Keycard Door", Color.green);
+                flag = true;
                 break;
             
             case "destroy":
                 if ((bool)ShopKeycard.instance)
                 {
                     Object.Destroy(ShopKeycard.instance.gameObject);
-                    flag = true;
                     DebugConsoleUI.instance.SetResponseText("Destroyed Keycard", Color.green);
+                    flag = true;
                 }
                 else DebugConsoleUI.instance.SetResponseText("No Keycard exists", Color.red);
                 break;
@@ -159,7 +159,7 @@ internal static class KeycardCommand
         if (flag)
         {
             DebugCommandHandler.instance.CommandSuccessEffect();
-            BLOKBUSTRDevTools.Logger.LogMessage("Command Used: /keycard " + args[0]);
+            BLOKBUSTRDevTools.Logger.LogMessage($"Command Used: /keycard {args[0]}");
             return;
         }
         DebugCommandHandler.instance.CommandFailedEffect();

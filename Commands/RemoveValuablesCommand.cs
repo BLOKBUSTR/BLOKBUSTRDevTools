@@ -15,7 +15,7 @@ internal static class RemoveValuablesCommand
             "Destroy all valuables",
             Execute,
             null,
-            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.removevaluables)
+            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.RemoveValuables)
                   && !SemiFunc.RunIsLobbyMenu() && DebugCommandHandler.instance.IsInGame()
                   && SemiFunc.IsMasterClientOrSingleplayer()
         ));
