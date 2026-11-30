@@ -17,7 +17,7 @@ internal static class KeycardCommand
             "Various commands for the shop keycard",
             Execute,
             Suggest,
-            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.Keycard)
+            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.keycard)
                   && DebugCommandHandler.instance.IsInGame() && SemiFunc.IsMasterClientOrSingleplayer()
                   && (bool)ShopKeycardDoor.instance
         ));

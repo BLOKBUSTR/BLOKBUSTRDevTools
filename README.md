@@ -19,7 +19,7 @@ Extra commands for the debug console, and other tools for mod developers.
 - `/navmesh` - Shows/hides the NavMesh. When a number between 0-1 is specified, it will adjust the height offset of the visualization accordingly.
 - `/removevaluables` - Destroys all valuables in the current level.
 - `/respawnenemies` - Respawns all despawned enemies.
-- `/teleport` - Teleports you to a specified location, namely the Truck and Extraction Points. Teleporting to other players is not implemented yet, but planned.
+- `/teleport` - Teleports you to a specified location, such as the nearest LevelPoint, the Truck, or any Extraction Point. Teleporting to other players is not implemented yet, but planned.
 
 There is also a config setting `EnableDangerousCommands`, which disables dangerous commands.
 This currently includes `/resetmetaprogress`.

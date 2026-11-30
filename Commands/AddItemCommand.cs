@@ -17,7 +17,7 @@ internal static class AddItemCommand
             "Spawns an item that persists between levels",
             Execute,
             Suggest,
-            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.AddItem)
+            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.additem)
                   && !SemiFunc.RunIsLobbyMenu() && DebugCommandHandler.instance.IsInGame()
                   && SemiFunc.IsMasterClientOrSingleplayer()
         ));

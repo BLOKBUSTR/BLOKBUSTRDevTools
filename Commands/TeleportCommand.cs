@@ -21,34 +21,50 @@ internal static class TeleportCommand
     
     private static void Execute(bool isDebugConsole, string[] args)
     {
-        if (args[0] == "truck")
+        switch (args[0])
         {
-            Teleport(TruckSafetySpawnPoint.instance.transform.position,
-                TruckSafetySpawnPoint.instance.transform.rotation);
-            DebugConsoleUI.instance.SetResponseText("Teleported to Truck", Color.white);
-        }
-        else
-        {
-            var arg = string.Join(' ', args.Skip(1)).ToLower();
-            
-            foreach (GameObject extraction in RoundDirector.instance.extractionPointList)
+            case "nearest":
+                LevelPoint lp = SemiFunc.LevelPointsGetClosestToLocalPlayer();
+                if (!lp)
+                {
+                    DebugConsoleUI.instance.SetResponseText("Failed to find LevelPoint", Color.red);
+                    DebugCommandHandler.instance.CommandFailedEffect();
+                    return;
+                }
+                Teleport(lp.transform.position + Vector3.up * .25f);
+                DebugConsoleUI.instance.SetResponseText("Teleported to LevelPoint", Color.green);
+                break;
+            case "truck":
+                Teleport(TruckSafetySpawnPoint.instance.transform.position);
+                DebugConsoleUI.instance.SetResponseText("Teleported to Truck", Color.green);
+                break;
+            case "extraction":
             {
-                if (!Regex.IsMatch(extraction.GetComponentInParent<Module>().name.ToLower(), arg)) continue;
-                Teleport(extraction.transform.position + extraction.transform.forward * 2.65f + Vector3.up,
-                    extraction.transform.rotation);
-                DebugConsoleUI.instance.SetResponseText("Teleported to Extraction", Color.white);
+                var arg = string.Join(' ', args.Skip(1)).ToLower();
+                
+                foreach (GameObject extraction in RoundDirector.instance.extractionPointList)
+                {
+                    if (!Regex.IsMatch(extraction.GetComponentInParent<Module>().name.ToLower(), arg)) continue;
+                    Teleport(extraction.transform.position + extraction.transform.forward * 2.65f + Vector3.up);
+                    DebugConsoleUI.instance.SetResponseText("Teleported to Extraction", Color.green);
+                }
+                
+                break;
             }
+            default:
+                DebugCommandHandler.instance.CommandFailedEffect();
+                return;
         }
         
         DebugCommandHandler.instance.CommandSuccessEffect();
         BLOKBUSTRDevTools.Logger.LogMessage($"Command Used: /teleport {args[0]}");
     }
     
-    private static void Teleport(Vector3 position, Quaternion rotation)
+    private static void Teleport(Vector3 position)
     {
         var player = PlayerAvatar.instance;
         player.tumble.TumbleSet(true, false);
-        player.tumble.physGrabObject.Teleport(position, rotation);
+        player.tumble.physGrabObject.Teleport(position, player.tumble.physGrabObject.transform.rotation);
         player.tumble.physGrabObject.rb.velocity = Vector3.zero;
         player.tumble.physGrabObject.rb.angularVelocity = Vector3.zero;
     }
@@ -63,7 +79,7 @@ internal static class TeleportCommand
         
         return args.Length > 1 ? [] :
         [
-            ..new List<string> { "truck" }.Concat(names).Where(s => args.Length == 0 || s.StartsWith(args[0]))
+            ..new List<string> { "nearest", "truck" }.Concat(names).Where(s => args.Length == 0 || s.StartsWith(args[0]))
         ];
     }
 }

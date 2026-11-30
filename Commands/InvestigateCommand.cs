@@ -14,7 +14,7 @@ internal static class InvestigateCommand
             "Emits an enemy investigate trigger",
             Execute,
             Suggest,
-            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.Investigate)
+            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.investigate)
                   && !SemiFunc.RunIsLobbyMenu() && !SemiFunc.RunIsLobby() && DebugCommandHandler.instance.IsInGame()
                   && SemiFunc.IsMasterClientOrSingleplayer()
         ));

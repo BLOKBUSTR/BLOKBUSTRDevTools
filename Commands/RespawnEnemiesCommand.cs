@@ -13,7 +13,7 @@ internal static class RespawnEnemiesCommand
             "Respawn all enemies",
             Execute,
             null,
-            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.RespawnEnemies)
+            () => BLOKBUSTRDevTools.configEnabledCommands.Value.HasFlag(BLOKBUSTRDevTools.Commands.respawnenemies)
                   && !SemiFunc.RunIsLobbyMenu() && !SemiFunc.RunIsLobby()
                   && DebugCommandHandler.instance.IsInGame() && SemiFunc.IsMasterClientOrSingleplayer()
         ));
